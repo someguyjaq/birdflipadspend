@@ -1,0 +1,23 @@
+name: Weekly Ad Count Update
+on:
+  schedule:
+    - cron: '30 22 * * 1'   # 22:30 UTC every Monday (= 9:00 AM Tuesday Adelaide during daylight saving)
+  workflow_dispatch:        # This adds a button so you can test it manually
+
+jobs:
+  update-count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python main.py
+      - name: Save the new count
+        run: |
+          git config user.name "Robot"
+          git config user.email "robot@example.com"
+          git add count.json
+          git commit -m "Update ad count" || exit 0
+          git push
