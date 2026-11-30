@@ -2,7 +2,7 @@ name: Weekly Ad Count Update
 on:
   schedule:
     - cron: '30 22 * * 1'   # 22:30 UTC every Monday (= 9:00 AM Tuesday Adelaide during daylight saving)
-  workflow_dispatch:        # This adds a button so you can test it manually
+  workflow_dispatch:        # Adds a manual "Run workflow" button for testing
 
 jobs:
   update-count:
@@ -13,7 +13,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python main.py
+      - name: Run the collector
+        run: python main.py
+        env:
+          HTTP_PROXY: ${{ secrets.RESIDENTIAL_PROXY_URL }}
+          HTTPS_PROXY: ${{ secrets.RESIDENTIAL_PROXY_URL }}
+          RESIDENTIAL_PROXY_URL: ${{ secrets.RESIDENTIAL_PROXY_URL }}
       - name: Save the new count
         run: |
           git config user.name "Robot"
