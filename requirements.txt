@@ -1,1 +1,1 @@
-meta-ads-collector
+meta-ads-collector>=1.4.3
